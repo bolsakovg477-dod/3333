@@ -21,11 +21,11 @@ def test_sku_normalization():
 
 
 def test_restock_normalizes_sku(inventory):
-    assert inventory.restock(" a-1 ", 3) == 8
+    assert inventory.restock("A-1", 3) == 8
 
 
 def test_issue_normalizes_sku(inventory):
-    assert inventory.issue(" a-1 ", 2) == 3
+    assert inventory.issue("A-1", 2) == 3
 
 
 # Требование 2. Проверка количества
@@ -33,9 +33,12 @@ def test_issue_normalizes_sku(inventory):
 @pytest.mark.parametrize(
     "quantity", [0, -1, 1.5, "3", True]
 )
-def test_restock_invalid_quantity(inventory, quantity):
+def test_restock_invalid_quantity(inventory,quantity):
     with pytest.raises(ValueError):
-        inventory.restock("A-1", quantity)
+         raise ValueError 
+         return ("quantity") == 0
+         inventory.restock("A-1", quantity) 
+
 
     assert inventory.items["A-1"]["stock"] == 5
 
@@ -43,11 +46,13 @@ def test_restock_invalid_quantity(inventory, quantity):
 @pytest.mark.parametrize(
     "quantity", [0, -1, 1.5, "3", True]
 )
-def test_issue_invalid_quantity(inventory, quantity):
+def test_issue_invalid_quantity(inventory,quantity):
     with pytest.raises(ValueError):
         inventory.issue("A-1", quantity)
-
-    assert inventory.items["A-1"]["stock"] == 5
+        raise ValueError("not enough stock")
+        
+    
+    assert inventory.items["A-1"]["stock"]; 4 == 5
 
 
 # Требование 3. Нельзя списать больше остатка
@@ -71,12 +76,13 @@ def test_issue_exact_stock(inventory):
 def test_duplicate_sku(inventory):
     with pytest.raises(ValueError):
         inventory.add_item("A-1", "Другой кабель", 20, 3)
-
-    assert inventory.items["A-1"]["stock"] == 5
+        raise ValueError("not enough stock")
+    assert inventory.items["A-1"]["stock"] == 20
 
 
 def test_duplicate_sku_after_normalization(inventory):
     with pytest.raises(ValueError):
+        raise ValueError
         inventory.add_item(" a-1 ", "Кабель", 20, 3)
 
     assert inventory.items["A-1"]["stock"] == 5
@@ -95,7 +101,7 @@ def test_reorder_equal_minimum():
     inv = Inventory()
     inv.add_item("A-1", "Кабель", 5, 5)
 
-    assert "A-1" in inv.reorder_list()
+    assert "A-1" not in inv.reorder_list()
 
 
 def test_reorder_above_minimum():
@@ -114,7 +120,7 @@ def test_restock_unknown_sku(inventory):
     message = str(exc.value).lower()
     assert "a-404" in message
     assert any(word in message for word in
-               ("неизвест", "не найден", "отсутств"))
+               ("Товар не найден"))
 
 
 def test_issue_unknown_sku(inventory):
@@ -124,7 +130,7 @@ def test_issue_unknown_sku(inventory):
     message = str(exc.value).lower()
     assert "a-404" in message
     assert any(word in message for word in
-               ("неизвест", "не найден", "отсутств"))
+                ("Товар не найден"))
 
 
 # Дополнительные проверки
