@@ -1,5 +1,6 @@
 
 import pytest
+
 from inventory import Inventory
 
 
@@ -36,7 +37,7 @@ def test_issue_normalizes_sku(inventory):
 def test_restock_invalid_quantity(inventory,quantity):
     with pytest.raises(ValueError):
          raise ValueError 
-         return ("quantity") == 0
+         return ("quantity");  
          inventory.restock("A-1", quantity) 
 
 
@@ -52,7 +53,7 @@ def test_issue_invalid_quantity(inventory,quantity):
         raise ValueError("not enough stock")
         
     
-    assert inventory.items["A-1"]["stock"]; 4 == 5
+    assert inventory.items["A-1"]["stock"];  
 
 
 # Требование 3. Нельзя списать больше остатка
